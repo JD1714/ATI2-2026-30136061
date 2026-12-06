@@ -7,10 +7,11 @@ Plataforma comunitaria interactiva orientada a la crítica, discusión de pelíc
 ## 1. Identificación y Entorno del Reto
 
 * **Asignatura:** Aplicación de Tecnologías de Información 2 (ATI2)
-* **Entregable:** Reto 2
-* **Entorno de Desarrollo:** IntelliJ IDEA
+* **Entregable:** Reto 3 (Práctica Laboratorio #2: Spring Boot, Gradle y Docker)
+* **Estudiante:** José Campos
+* **Entorno de Desarrollo:** IntelliJ IDEA, JDK 21 (Eclipse Temurin), Gradle Wrapper 9.9.3, Docker Desktop
 * **Control de Versiones:** Git & GitHub
-* **Rama de Trabajo:** `reto2`
+* **Rama de Trabajo:** `reto3`
 
 ---
 
@@ -30,6 +31,7 @@ Plataforma comunitaria interactiva orientada a la crítica, discusión de pelíc
   * `feature/<nombre-modulo>`: Creación de componentes específicos (e.g., `feature/perfil-usuario`, `feature/top5-rankings`).
   * `fix/<nombre-incidencia>`: Correcciones y ajustes durante el desarrollo.
   * `reto2`: Rama designada para el desarrollo y entrega formal del Reto 2.
+  * `reto3`: Rama designada para la práctica de Laboratorio #2 (Spring Boot + Gradle + Docker REST).
 
 ### 3.2. Convención de Commits (Conventional Commits)
 Se emplea el estándar de prefijos semánticos para mantener un historial trazable:
@@ -44,7 +46,7 @@ Se aplica **Semantic Versioning (SemVer)** bajo el formato `vX.Y.Z`:
 * **X (Major):** Hitos evaluativos mayores o cambios estructurales incompatibles.
 * **Y (Minor):** Nuevas funcionalidades o entregas de retos específicos.
 * **Z (Patch):** Correcciones menores de interfaz, estilos o documentación.
-* **Versión actual:** `v0.2.0` (Corte correspondiente a Reto 2).
+* **Versión actual:** `v0.3.0` (Corte correspondiente a Reto 3).
 
 ---
 
@@ -82,3 +84,38 @@ En la actualidad, los espectadores disponen de una amplia oferta de contenidos a
 * **Backend / Lógica:** API REST encargada del manejo de lógica de negocio, validaciones y autenticación.
 * **Persistencia:** Base de datos relacional para el modelado de entidades (Usuarios, Producciones, Reseñas, Rankings Top 5).
 * **Control y Despliegue:** Control de versiones con Git/GitHub, entorno IntelliJ IDEA y configuración de despliegue continuo.
+
+---
+
+## 5. Reto 3 — Práctica Laboratorio #2: Spring Boot, Gradle y Docker
+
+### 5.1. Descripción de la Práctica
+En la carpeta `lab2springboot/` se construyó un servicio REST básico utilizando **Spring Boot 4.2.0**, **Java 21 (Eclipse Temurin)** y **Gradle Wrapper (`9.9.3`)**, que expone el endpoint `GET /hola` en el puerto `8080`. Posteriormente, la aplicación fue empaquetada en un archivo ejecutable `.jar` y desplegada dentro de un contenedor **Docker** mediante un `Dockerfile` basado en `eclipse-temurin:21-jdk-alpine`.
+
+### 5.2. Ejecución del Proyecto
+* **Compilación y empaquetado local (sin Docker):**
+  ```bash
+  cd lab2springboot
+  ./gradlew clean
+  ./gradlew build --warning-mode all
+  ./gradlew bootJar
+  java -jar build/libs/lab2springboot-0.0.1-SNAPSHOT.jar
+  ```
+* **Construcción y ejecución con Docker:**
+  ```bash
+  cd lab2springboot
+  docker build -t springboot-docker .
+  docker run -p 8080:8080 springboot-docker
+  ```
+* **Endpoint de verificación:** `http://localhost:8080/hola`
+* **Control de archivos ignorados:** Se verificó que `lab2springboot/.gitignore` excluya `build/` y `.gradle`, evitando versionar archivos compilados (`.class`, `.jar`).
+
+### 5.3. Mis Conclusiones
+* **Spring Boot y arquitectura REST:** Spring Boot agiliza significativamente el desarrollo de APIs REST gracias a su configuración automática y servidor embebido (Tomcat), permitiendo levantar un endpoint funcional con muy poco código base.
+* **Gradle Wrapper:** Utilizar `./gradlew` elimina la necesidad de instalar Gradle globalmente y garantiza que el proyecto compile con la misma versión de Gradle en cualquier máquina, evitando inconsistencias entre entornos.
+* **Docker y portabilidad:** Encapsular el archivo JAR en una imagen Docker basada en Alpine (`eclipse-temurin:21-jdk-alpine`) asegura que la aplicación se ejecute de manera aislada, ligera y consistente, sin depender de procesos activos del IDE ni de la configuración local de Java en el host.
+* **Buenas prácticas con Git:** Mantener la práctica en una rama dedicada (`reto3`) y excluir la carpeta `build/` mediante `.gitignore` mantiene el repositorio limpio, liviano y enfocado únicamente en el código fuente y los archivos de configuración.
+
+### 5.4. Mi Contacto
+* **Nombre:** José Campos
+* **Email:** JD19122003@GMAIL.COM
